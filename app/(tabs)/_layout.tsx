@@ -1,7 +1,7 @@
 import React from "react";
 import { Pressable } from "react-native";
 import { Tabs } from "expo-router";
-import { Home, LayoutDashboard, History } from "lucide-react-native";
+import { Home, LayoutDashboard, History, ListChecks } from "lucide-react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import SoundToggle from "../../src/components/SoundToggle";
 

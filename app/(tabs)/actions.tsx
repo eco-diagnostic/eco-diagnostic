@@ -1,0 +1,1 @@
+import ActionPlanScreen from "../../src/screens/ActionPlanScreen";\nexport default ActionPlanScreen;\n
