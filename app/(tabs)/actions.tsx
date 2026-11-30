@@ -1,1 +1,2 @@
-import ActionPlanScreen from "../../src/screens/ActionPlanScreen";\nexport default ActionPlanScreen;\n
+import ActionPlanScreen from "../../src/screens/ActionPlanScreen";
+export default ActionPlanScreen;

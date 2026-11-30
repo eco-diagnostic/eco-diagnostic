@@ -7,7 +7,7 @@ import SoundToggle from "../../src/components/SoundToggle";
 
 /**
  * Abas inferiores do app (ergonomia mobile-first):
- * index → Início | dashboard → Painel ESG | history → Histórico
+ * index → Início | dashboard → Painel ESG | history → Histórico | actions → Eco Ação
  */
 export default function TabsLayout() {
   const insets = useSafeAreaInsets();
@@ -74,6 +74,15 @@ export default function TabsLayout() {
           tabBarLabel: "Histórico",
           tabBarIcon: ({ color, size }) => <History color={color} size={size} />,
           headerTitle: "Histórico de Avaliações",
+        }}
+      />
+      <Tabs.Screen
+        name="actions"
+        options={{
+          title: "Eco Ação",
+          tabBarLabel: "Ações",
+          tabBarIcon: ({ color, size }) => <ListChecks color={color} size={size} />,
+          headerTitle: "Plano de Ação",
         }}
       />
     </Tabs>

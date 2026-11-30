@@ -45,11 +45,12 @@ Capturas reais do app rodando no Expo Go, em um celular Android:
 * **Linguagem:** TypeScript
 * **Identidade Visual:** Ícone do app, splash screen e identidade da organização [eco-diagnostic](https://github.com/eco-diagnostic).
 * **Navegação Mobile:** [Expo Router](https://docs.expo.dev/router/introduction/) (rotas baseadas em arquivos na pasta `app/`)
-  * `app/(tabs)/` → abas inferiores: Início (`/`), Painel ESG (`/dashboard`) e Histórico (`/history`)
+  * `app/(tabs)/` → abas inferiores: Início (`/`), Painel ESG (`/dashboard`), Histórico (`/history`) e Ações (`/actions`)
   * `app/quiz.tsx` → questionário (`/quiz`, recebe organização e setor por parâmetros de rota)
   * `app/result.tsx` → resultado (`/result?id=<id>`, carrega o diagnóstico salvo pelo id)
   * `usePreventRemove` protege a saída do questionário (salvar rascunho ou descartar)
 * **Persistência de Dados (Offline):** `@react-native-async-storage/async-storage` com salvamento automático de rascunho de questionário (`Draft`).
+* **Eco Ação (plano de ação):** aba para cadastrar ações sustentáveis com pilar, prioridade e prazo, acompanhar o andamento (pendente, em andamento, concluída) e ver o progresso. Os dados ficam salvos no aparelho.
 * **Visualização Gráfica:** Gráfico de Radar SVG interativo (`RadarChart`) e gráficos de barras por pilar.
 * **Inteligência Artificial (Consultoria ESG):** Integração para diagnóstico executivo, geração de matriz de impacto x esforço e plano de ação setorial.
 * **Exportação & Compartilhamento:**
@@ -114,7 +115,7 @@ Com as dependências instaladas e Node.js 24:
 npm run check
 ```
 
-O comando verifica os tipos de todo o aplicativo e executa 27 testes automatizados do cálculo, do HTML do relatório, da evolução entre avaliações, da validação dos dados salvos e da resposta da IA. Não precisa de celular, chave de IA ou acesso ao Gemini. Para executar separadamente, use `npm run typecheck` e `npm test`.
+O comando verifica os tipos de todo o aplicativo e executa 30 testes automatizados do cálculo, do HTML do relatório, da evolução entre avaliações, da validação dos dados salvos e da resposta da IA. Não precisa de celular, chave de IA ou acesso ao Gemini. Para executar separadamente, use `npm run typecheck` e `npm test`.
 
 Os testes verificam notas de 0 e 100, limites de classificação, pesos, pilar crítico, respostas inválidas, escape de textos externos no relatório, comparação de evolução apenas dentro da mesma organização descarte de dados salvos inválidos e validação do formato da resposta da IA. A compilação dos módulos testados fica na pasta temporária `.test-build/`, ignorada pelo Git. A impressão e o compartilhamento nativos precisam de teste manual no dispositivo, conforme o [roteiro de avaliação](docs/AVALIACAO.md).
 
@@ -166,7 +167,7 @@ npx expo run:android
 .
 ├── app/                    # Rotas (Expo Router): cada arquivo é uma tela
 │   ├── _layout.tsx         # Pilha raiz de navegação
-│   ├── (tabs)/             # Abas inferiores: index, dashboard, history
+│   ├── (tabs)/             # Abas inferiores: index, dashboard, history, actions
 │   ├── quiz.tsx            # Rota do questionário
 │   └── result.tsx          # Rota do resultado
 ├── assets/                 # Ícone oficial, splash screen e imagens
