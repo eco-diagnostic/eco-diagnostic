@@ -14,7 +14,7 @@ import { useRouter, useFocusEffect } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { StorageService, QuizDraft } from "../services/storage";
 import SecurityCard from "../components/SecurityCard";
-import { PILLAR_NAMES, PILLAR_COLORS } from "../data/questions";
+import { allQuestions, PILLAR_NAMES, PILLAR_COLORS } from "../data/questions";
 import { Pillar } from "../types";
 import { Zap, Droplets, Trash2, Package, Award, Play, RotateCcw, Building2 } from "lucide-react-native";
 import * as Haptics from "expo-haptics";
@@ -179,13 +179,13 @@ export default function HomeScreen() {
                 <Text style={styles.draftBadgeText}>Rascunho Não Finalizado</Text>
               </View>
               <Text style={styles.draftPercentText}>
-                {Math.round((Object.keys(draft.answers).length / 20) * 100)}% concluído
+                {Math.round((Object.keys(draft.answers).length / allQuestions.length) * 100)}% concluído
               </Text>
             </View>
 
             <Text style={styles.draftTitle}>{draft.institutionName}</Text>
             <Text style={styles.draftDesc}>
-              Você já respondeu {Object.keys(draft.answers).length} de 20 questões desta avaliação.
+              Você já respondeu {Object.keys(draft.answers).length} de {allQuestions.length} questões desta avaliação.
             </Text>
 
             <View style={styles.draftActionsRow}>

@@ -1,4 +1,4 @@
-import { DiagnosticResult, MaturityLevel, Pillar } from "../types";
+import { DiagnosticResult, MaturityLevel, Pillar, Question } from "../types";
 import { isValidStoredAiConsultancy } from "./aiValidation";
 
 /**
@@ -124,5 +124,52 @@ export function parseQuizDraft(value: unknown): QuizDraft | null {
     currentIndex,
     answers: answers as Record<string, number>,
     updatedAt,
+  };
+}
+
+export interface DraftSanitizationResult {
+  validAnswers: Record<string, number>;
+  discardedCount: number;
+  firstUnansweredIndex: number;
+}
+
+/** Mantém o índice do rascunho dentro dos limites do questionário atual. */
+export function clampDraftIndex(index: number, totalQuestions: number): number {
+  if (totalQuestions <= 0 || !Number.isFinite(index)) return 0;
+  return Math.min(Math.max(0, Math.trunc(index)), totalQuestions - 1);
+}
+
+/**
+ * Filtra respostas salvas que não correspondem às questões ou alternativas atuais,
+ * evitando incompatibilidade silenciosa caso o questionário seja atualizado.
+ */
+export function sanitizeDraftAnswers(
+  answers: Record<string, number>,
+  questions: Question[]
+): DraftSanitizationResult {
+  const questionMap = new Map(questions.map((q) => [q.id, q]));
+  const validAnswers: Record<string, number> = {};
+  let discardedCount = 0;
+
+  for (const [questionId, score] of Object.entries(answers)) {
+    const question = questionMap.get(questionId);
+    const isCompatible =
+      question !== undefined &&
+      typeof score === "number" &&
+      Number.isFinite(score) &&
+      question.options.some((option) => option.score === score);
+
+    if (isCompatible) {
+      validAnswers[questionId] = score;
+    } else {
+      discardedCount += 1;
+    }
+  }
+
+  const firstMissing = questions.findIndex((q) => validAnswers[q.id] === undefined);
+  return {
+    validAnswers,
+    discardedCount,
+    firstUnansweredIndex: firstMissing >= 0 ? firstMissing : 0,
   };
 }

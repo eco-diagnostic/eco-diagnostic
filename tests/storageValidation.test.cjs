@@ -2,6 +2,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const {
   safeParse, isValidDiagnostic, parseDiagnostics, parseInstitution, parseQuizDraft,
+  clampDraftIndex, sanitizeDraftAnswers,
 } = require('../.test-build/services/storageValidation.js');
 const { calculateDiagnosticResult } = require('../.test-build/services/calc.js');
 const { allQuestions } = require('../.test-build/data/questions.js');
@@ -72,4 +73,33 @@ test('rascunho inválido é rejeitado; válido é preservado', () => {
   assert.equal(parseQuizDraft({ ...draft, answers: { en_1: 'sim' } }), null);
   assert.equal(parseQuizDraft({ ...draft, institutionName: '  ' }), null);
   assert.equal(parseQuizDraft({ ...draft, updatedAt: undefined }), null);
+});
+
+test('clampDraftIndex mantém o índice dentro dos limites do questionário', () => {
+  assert.equal(clampDraftIndex(-3, 20), 0);
+  assert.equal(clampDraftIndex(5.9, 20), 5);
+  assert.equal(clampDraftIndex(99, 20), 19);
+  assert.equal(clampDraftIndex(NaN, 20), 0);
+  assert.equal(clampDraftIndex(2, 0), 0);
+});
+
+test('sanitizeDraftAnswers preserva respostas válidas e descarta incompatíveis', () => {
+  const validScore0 = allQuestions[0].options[0].score;
+  const validScore2 = allQuestions[2].options[2].score;
+  const result = sanitizeDraftAnswers(
+    {
+      [allQuestions[0].id]: validScore0,
+      [allQuestions[1].id]: 999,
+      [allQuestions[2].id]: validScore2,
+      questao_removida: 50,
+    },
+    allQuestions
+  );
+
+  assert.deepEqual(result.validAnswers, {
+    [allQuestions[0].id]: validScore0,
+    [allQuestions[2].id]: validScore2,
+  });
+  assert.equal(result.discardedCount, 2);
+  assert.equal(result.firstUnansweredIndex, 1);
 });

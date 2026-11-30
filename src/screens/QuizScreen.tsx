@@ -13,6 +13,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { allQuestions, PILLAR_NAMES, PILLAR_COLORS } from "../data/questions";
 import { calculateDiagnosticResult } from "../services/calc";
 import { StorageService, QuizDraft } from "../services/storage";
+import { clampDraftIndex, sanitizeDraftAnswers } from "../services/storageValidation";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react-native";
 import { feedback } from "../services/feedback";
 import { Pillar } from "../types";
@@ -78,10 +79,25 @@ export default function QuizScreen() {
   // Recupera rascunho anterior se existir
   useEffect(() => {
     const restoreDraft = (draft: QuizDraft) => {
-      setAnswers(draft.answers);
-      setCurrentIndex(Math.min(draft.currentIndex, totalQuestions - 1));
+      const { validAnswers, discardedCount, firstUnansweredIndex } = sanitizeDraftAnswers(
+        draft.answers,
+        allQuestions
+      );
+      setAnswers(validAnswers);
+      setCurrentIndex(
+        discardedCount > 0
+          ? firstUnansweredIndex
+          : clampDraftIndex(draft.currentIndex, totalQuestions)
+      );
       setInstitutionName(draft.institutionName);
       if (draft.sector) setSector(draft.sector);
+
+      if (discardedCount > 0) {
+        Alert.alert(
+          "Rascunho atualizado",
+          `${discardedCount} resposta(s) salva(s) eram incompatíveis com a versão atual do questionário e foram removidas para revisão.`
+        );
+      }
     };
 
     const checkDraft = async () => {
