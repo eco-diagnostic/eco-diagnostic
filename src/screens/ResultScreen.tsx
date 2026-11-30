@@ -164,9 +164,15 @@ function ResultContent({ initialResult }: { initialResult: DiagnosticResult }) {
 
       setCurrentResult(updated);
       setAiConsultancy(aiData);
-      await StorageService.saveDiagnostic(updated);
+      const saved = await StorageService.saveDiagnostic(updated);
 
       feedback.success();
+      if (!saved) {
+        Alert.alert(
+          "Aviso de armazenamento",
+          "O plano de ação foi gerado, mas não pôde ser salvo permanentemente no histórico do aparelho."
+        );
+      }
     } catch (err: any) {
       console.warn("AI generation failed:", err);
       setAiError(err?.message || "Não foi possível conectar com o serviço de IA no momento.");

@@ -20,6 +20,26 @@ let memoryDiagnostics: DiagnosticResult[] = [];
 let memoryInstitution: InstitutionInfo | null = null;
 let memoryDraft: QuizDraft | null = null;
 
+async function persistJson(key: string, value: unknown, context: string): Promise<boolean> {
+  try {
+    await AsyncStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch (e) {
+    console.warn(`StorageService ${context} fallback:`, e);
+    return false;
+  }
+}
+
+async function removeStoredKey(key: string, context: string): Promise<boolean> {
+  try {
+    await AsyncStorage.removeItem(key);
+    return true;
+  } catch (e) {
+    console.warn(`StorageService ${context} fallback:`, e);
+    return false;
+  }
+}
+
 export const StorageService = {
   async getDiagnostics(): Promise<DiagnosticResult[]> {
     try {
@@ -43,7 +63,7 @@ export const StorageService = {
     }
   },
 
-  async saveDiagnostic(result: DiagnosticResult): Promise<void> {
+  async saveDiagnostic(result: DiagnosticResult): Promise<boolean> {
     const existing = await this.getDiagnostics();
     const alreadySaved = existing.some((d) => d.id === result.id);
     // Diagnóstico novo entra no topo; um já salvo (ex.: ao gerar a consultoria de IA depois)
@@ -52,31 +72,19 @@ export const StorageService = {
       ? existing.map((d) => (d.id === result.id ? result : d))
       : [result, ...existing];
     memoryDiagnostics = updated;
-    try {
-      await AsyncStorage.setItem(DIAGNOSTICS_KEY, JSON.stringify(updated));
-    } catch (e) {
-      console.warn("StorageService saveDiagnostic fallback:", e);
-    }
+    return persistJson(DIAGNOSTICS_KEY, updated, "saveDiagnostic");
   },
 
-  async deleteDiagnostic(id: string): Promise<void> {
+  async deleteDiagnostic(id: string): Promise<boolean> {
     const existing = await this.getDiagnostics();
     const updated = existing.filter((d) => d.id !== id);
     memoryDiagnostics = updated;
-    try {
-      await AsyncStorage.setItem(DIAGNOSTICS_KEY, JSON.stringify(updated));
-    } catch (e) {
-      console.warn("StorageService deleteDiagnostic fallback:", e);
-    }
+    return persistJson(DIAGNOSTICS_KEY, updated, "deleteDiagnostic");
   },
 
-  async clearDiagnostics(): Promise<void> {
+  async clearDiagnostics(): Promise<boolean> {
     memoryDiagnostics = [];
-    try {
-      await AsyncStorage.removeItem(DIAGNOSTICS_KEY);
-    } catch (e) {
-      console.warn("StorageService clearDiagnostics fallback:", e);
-    }
+    return removeStoredKey(DIAGNOSTICS_KEY, "clearDiagnostics");
   },
 
   async getInstitution(): Promise<InstitutionInfo | null> {
@@ -98,13 +106,9 @@ export const StorageService = {
     }
   },
 
-  async saveInstitution(info: InstitutionInfo): Promise<void> {
+  async saveInstitution(info: InstitutionInfo): Promise<boolean> {
     memoryInstitution = info;
-    try {
-      await AsyncStorage.setItem(INSTITUTION_KEY, JSON.stringify(info));
-    } catch (e) {
-      console.warn("StorageService saveInstitution fallback:", e);
-    }
+    return persistJson(INSTITUTION_KEY, info, "saveInstitution");
   },
 
   async getQuizDraft(): Promise<QuizDraft | null> {
@@ -126,21 +130,13 @@ export const StorageService = {
     }
   },
 
-  async saveQuizDraft(draft: QuizDraft): Promise<void> {
+  async saveQuizDraft(draft: QuizDraft): Promise<boolean> {
     memoryDraft = draft;
-    try {
-      await AsyncStorage.setItem(QUIZ_DRAFT_KEY, JSON.stringify(draft));
-    } catch (e) {
-      console.warn("StorageService saveQuizDraft fallback:", e);
-    }
+    return persistJson(QUIZ_DRAFT_KEY, draft, "saveQuizDraft");
   },
 
-  async clearQuizDraft(): Promise<void> {
+  async clearQuizDraft(): Promise<boolean> {
     memoryDraft = null;
-    try {
-      await AsyncStorage.removeItem(QUIZ_DRAFT_KEY);
-    } catch (e) {
-      console.warn("StorageService clearQuizDraft fallback:", e);
-    }
+    return removeStoredKey(QUIZ_DRAFT_KEY, "clearQuizDraft");
   },
 };

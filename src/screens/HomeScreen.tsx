@@ -9,6 +9,7 @@ import {
   TextInput,
   KeyboardAvoidingView,
   Platform,
+  Alert,
 } from "react-native";
 import { useRouter, useFocusEffect } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -74,8 +75,14 @@ export default function HomeScreen() {
     try {
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     } catch (e) {}
-    await StorageService.clearQuizDraft();
+    const cleared = await StorageService.clearQuizDraft();
     setDraft(null);
+    if (!cleared) {
+      Alert.alert(
+        "Aviso de armazenamento",
+        "O rascunho foi removido desta sessão, mas não foi possível confirmar a exclusão no aparelho."
+      );
+    }
   };
 
   // Recarrega os dados sempre que a aba Início ganha foco
@@ -88,12 +95,18 @@ export default function HomeScreen() {
   const handleStart = async () => {
     const finalName = institutionName.trim() || "Minha Organização";
     const finalSector = sector.trim() || "Geral";
-    await StorageService.saveInstitution({
+    const saved = await StorageService.saveInstitution({
       name: finalName,
       sector: finalSector,
       city: "",
       state: "",
     });
+    if (!saved) {
+      Alert.alert(
+        "Aviso de armazenamento",
+        "Não foi possível salvar os dados da organização permanentemente no aparelho."
+      );
+    }
 
     router.push({
       pathname: "/quiz",

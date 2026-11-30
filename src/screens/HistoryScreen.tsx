@@ -50,8 +50,14 @@ export default function HistoryScreen() {
             try {
               Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
             } catch (e) {}
-            await StorageService.clearDiagnostics();
+            const cleared = await StorageService.clearDiagnostics();
             setHistory([]);
+            if (!cleared) {
+              Alert.alert(
+                "Aviso de armazenamento",
+                "O histórico foi limpo nesta sessão, mas não foi possível confirmar a exclusão no aparelho."
+              );
+            }
           },
         },
       ]
@@ -74,8 +80,14 @@ export default function HistoryScreen() {
             try {
               Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
             } catch (e) {}
-            await StorageService.deleteDiagnostic(id);
+            const deleted = await StorageService.deleteDiagnostic(id);
             setHistory((prev) => prev.filter((d) => d.id !== id));
+            if (!deleted) {
+              Alert.alert(
+                "Aviso de armazenamento",
+                "A avaliação foi removida desta tela, mas não foi possível confirmar a exclusão permanente no aparelho."
+              );
+            }
           },
         },
       ]

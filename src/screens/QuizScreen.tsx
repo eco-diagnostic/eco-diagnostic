@@ -142,7 +142,13 @@ export default function QuizScreen() {
           text: "Descartar",
           style: "destructive",
           onPress: async () => {
-            await StorageService.clearQuizDraft();
+            const cleared = await StorageService.clearQuizDraft();
+            if (!cleared) {
+              Alert.alert(
+                "Aviso de armazenamento",
+                "O rascunho foi descartado nesta sessão, mas não foi possível confirmar a exclusão no aparelho."
+              );
+            }
             setIsCompleted(true);
             disablePrevention();
             repeat(); // refaz a navegação que tinha sido bloqueada
@@ -151,7 +157,13 @@ export default function QuizScreen() {
         {
           text: "Salvar e Sair",
           onPress: async () => {
-            await saveDraft(currentIndex, answers);
+            const saved = await saveDraft(currentIndex, answers);
+            if (!saved) {
+              Alert.alert(
+                "Aviso de armazenamento",
+                "O rascunho foi mantido apenas nesta sessão e não pôde ser salvo permanentemente no aparelho."
+              );
+            }
             setIsCompleted(true);
             disablePrevention();
             repeat();
@@ -230,8 +242,15 @@ export default function QuizScreen() {
     }
 
     finishingRef.current = true;
-    await StorageService.saveDiagnostic(result);
+    const saved = await StorageService.saveDiagnostic(result);
     await StorageService.clearQuizDraft();
+
+    if (!saved) {
+      Alert.alert(
+        "Aviso de armazenamento",
+        "O diagnóstico foi gerado para esta sessão, mas não pôde ser salvo permanentemente no aparelho."
+      );
+    }
 
     feedback.success();
     setIsCompleted(true);
