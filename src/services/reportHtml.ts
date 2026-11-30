@@ -361,7 +361,7 @@ export function generatePdfHtml(result: DiagnosticResult): string {
           </div>
         </div>
         <div class="meta-container">
-          <div class="official-badge">${hasAi ? "✓ Documento Oficial • Análise IA" : "✓ Documento Oficial"}</div>
+          <div class="official-badge">${hasAi ? "Relatório de Autoavaliação • Análise IA" : "Relatório de Autoavaliação"}</div>
           <div>ID: #${escapeHtml(result.id.slice(-8).toUpperCase())}</div>
           <div>${escapeHtml(dateFormatted)}</div>
         </div>
@@ -371,7 +371,7 @@ export function generatePdfHtml(result: DiagnosticResult): string {
       <div class="summary-banner">
         <div class="summary-info">
           <h1>${escapeHtml(result.institutionName)} <span style="font-size: 10px; font-weight: 700; color: #0369a1; background: #e0f2fe; padding: 2px 7px; border-radius: 4px; vertical-align: middle;">🏢 ${escapeHtml(result.sector || "Setor Geral")}</span></h1>
-          <p>${escapeHtml(hasAi && ai?.executiveSummary ? ai.executiveSummary : "Auditoria multidimensional de sustentabilidade ambiental corporativa")}</p>
+          <p>${escapeHtml(hasAi && ai?.executiveSummary ? ai.executiveSummary : "Autoavaliação multidimensional de sustentabilidade ambiental")}</p>
           <div class="maturity-pill">${mat.label} — ${mat.desc}</div>
         </div>
         <div class="score-circle">
@@ -413,8 +413,8 @@ export function generatePdfHtml(result: DiagnosticResult): string {
 
       <!-- RODAPÉ COMPACTO -->
       <div class="footer">
-        <div>Eco Diagnóstico Mobile • Metodologia de Avaliação Ecológica & ESG Corporativo</div>
-        <div>Auditoria Concluída • Página 1 de 1</div>
+        <div>Eco Diagnóstico Mobile • Metodologia de Autoavaliação Ecológica & ESG</div>
+        <div>Autoavaliação Concluída</div>
       </div>
     </body>
     </html>

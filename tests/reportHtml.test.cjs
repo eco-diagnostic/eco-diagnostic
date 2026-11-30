@@ -60,3 +60,11 @@ test('nome de arquivo remove acentos e separadores de diretório', () => {
   assert.equal(getReportFilename({ ...fixture(), institutionName: '///' }),
     'Relatorio-ESG-Diagnostico-2026-11-23.pdf');
 });
+
+test('relatório se identifica como autoavaliação, sem prometer documento oficial ou auditoria', () => {
+  const html = generatePdfHtml(fixture());
+  assert.ok(html.includes('Relatório de Autoavaliação'));
+  assert.ok(html.includes('Autoavaliação Concluída'));
+  assert.ok(!html.includes('Documento Oficial'));
+  assert.ok(!html.includes('Auditoria Concluída'));
+});
