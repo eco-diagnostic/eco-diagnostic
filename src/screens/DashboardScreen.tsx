@@ -69,6 +69,8 @@ export default function DashboardScreen() {
         <TouchableOpacity
           style={styles.emptyButton}
           onPress={handleStartFirst}
+          accessibilityRole="button"
+          accessibilityLabel="Começar primeira avaliação"
         >
           <Play size={18} color="#ffffff" fill="#ffffff" />
           <Text style={styles.emptyButtonText}>Começar Agora</Text>
@@ -141,6 +143,9 @@ export default function DashboardScreen() {
           ]}
           onPress={() => handleToggleView("radar")}
           activeOpacity={0.8}
+          accessibilityRole="tab"
+          accessibilityState={{ selected: viewMode === "radar" }}
+          accessibilityLabel="Gráfico Teia ou Radar"
         >
           <PieChart size={16} color={viewMode === "radar" ? "#16a34a" : "#64748b"} />
           <Text
@@ -160,6 +165,9 @@ export default function DashboardScreen() {
           ]}
           onPress={() => handleToggleView("bars")}
           activeOpacity={0.8}
+          accessibilityRole="tab"
+          accessibilityState={{ selected: viewMode === "bars" }}
+          accessibilityLabel="Barras por Dimensão"
         >
           <BarChart2 size={16} color={viewMode === "bars" ? "#16a34a" : "#64748b"} />
           <Text
@@ -213,6 +221,8 @@ export default function DashboardScreen() {
             },
           })
         }
+        accessibilityRole="button"
+        accessibilityLabel={`Realizar nova avaliação para ${latest.institutionName}`}
       >
         <TrendingUp size={20} color="#ffffff" />
         <Text style={styles.retestButtonText}>Realizar Nova Avaliação</Text>

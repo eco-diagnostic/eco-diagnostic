@@ -45,6 +45,12 @@ export default function SecurityCard() {
         disabled={!security.available}
         trackColor={{ false: "#d1d5db", true: "#86efac" }}
         thumbColor={security.enabled ? "#16a34a" : "#f9fafb"}
+        accessibilityLabel="Proteger com biometria"
+        accessibilityHint={
+          security.available
+            ? "Ativa ou desativa o bloqueio por digital ou rosto ao abrir o aplicativo"
+            : "Biometria indisponível neste aparelho"
+        }
       />
     </View>
   );

@@ -323,6 +323,9 @@ export default function QuizScreen() {
                 ]}
                 onPress={() => handleSelectOption(opt.score)}
                 activeOpacity={0.85}
+                accessibilityRole="radio"
+                accessibilityState={{ selected: isSelected }}
+                accessibilityLabel={`Alternativa ${letter}: ${opt.text}`}
               >
                 <View style={styles.optionContentRow}>
                   <View
@@ -379,6 +382,9 @@ export default function QuizScreen() {
           onPress={handlePrevious}
           disabled={currentIndex === 0}
           activeOpacity={0.7}
+          accessibilityRole="button"
+          accessibilityState={{ disabled: currentIndex === 0 }}
+          accessibilityLabel="Pergunta anterior"
         >
           <ArrowLeft size={18} color={currentIndex === 0 ? "#9ca3af" : "#374151"} />
           <Text style={[styles.prevButtonText, currentIndex === 0 && { color: "#9ca3af" }]}>
@@ -394,6 +400,8 @@ export default function QuizScreen() {
           ]}
           onPress={handleNext}
           activeOpacity={0.8}
+          accessibilityRole="button"
+          accessibilityLabel={currentIndex === totalQuestions - 1 ? "Concluir avaliação" : "Próxima pergunta"}
         >
           <Text style={styles.nextButtonText}>
             {currentIndex === totalQuestions - 1 ? "Concluir Avaliação" : "Próxima"}

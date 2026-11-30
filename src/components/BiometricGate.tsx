@@ -80,7 +80,13 @@ export default function BiometricGate({ children }: { children: React.ReactNode 
         </View>
         <Text style={styles.lockTitle}>Eco Diagnóstico</Text>
         <Text style={styles.lockText}>Use sua digital ou seu rosto para ver os seus diagnósticos.</Text>
-        <TouchableOpacity style={styles.primaryButton} onPress={unlock} activeOpacity={0.85}>
+        <TouchableOpacity
+          style={styles.primaryButton}
+          onPress={unlock}
+          activeOpacity={0.85}
+          accessibilityRole="button"
+          accessibilityLabel="Desbloquear aplicativo com biometria"
+        >
           <Fingerprint size={20} color="#ffffff" />
           <Text style={styles.primaryButtonText}>Desbloquear</Text>
         </TouchableOpacity>
@@ -106,10 +112,22 @@ export default function BiometricGate({ children }: { children: React.ReactNode 
             {inviteError && (
               <Text style={styles.errorText}>Não foi possível confirmar. Tente de novo ou toque em "Agora não".</Text>
             )}
-            <TouchableOpacity style={styles.primaryButton} onPress={handleActivate} activeOpacity={0.85}>
+            <TouchableOpacity
+              style={styles.primaryButton}
+              onPress={handleActivate}
+              activeOpacity={0.85}
+              accessibilityRole="button"
+              accessibilityLabel="Ativar biometria"
+            >
               <Text style={styles.primaryButtonText}>Ativar biometria</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.secondaryButton} onPress={handleSkip} activeOpacity={0.7}>
+            <TouchableOpacity
+              style={styles.secondaryButton}
+              onPress={handleSkip}
+              activeOpacity={0.7}
+              accessibilityRole="button"
+              accessibilityLabel="Agora não, continuar sem biometria"
+            >
               <Text style={styles.secondaryButtonText}>Agora não</Text>
             </TouchableOpacity>
           </View>

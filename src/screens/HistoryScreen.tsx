@@ -122,6 +122,8 @@ export default function HistoryScreen() {
           router.push({ pathname: "/result", params: { id: item.id } });
         }}
         activeOpacity={0.8}
+        accessibilityRole="button"
+        accessibilityLabel={`Abrir avaliação de ${item.institutionName}, nota ${item.overallScore} pontos`}
       >
         <View style={styles.cardHeader}>
           <Text style={styles.cardInstName} numberOfLines={1}>{item.institutionName}</Text>
@@ -139,6 +141,8 @@ export default function HistoryScreen() {
               style={styles.deleteItemBtn}
               onPress={() => handleDeleteOne(item.id, item.institutionName)}
               hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+              accessibilityRole="button"
+              accessibilityLabel={`Excluir avaliação de ${item.institutionName}`}
             >
               <Trash2 size={16} color="#ef4444" />
             </TouchableOpacity>
@@ -220,7 +224,12 @@ export default function HistoryScreen() {
       {history.length > 0 && (
         <View style={styles.topBar}>
           <Text style={styles.countText}>{history.length} avaliação(ões) salva(s)</Text>
-          <TouchableOpacity style={styles.clearBtn} onPress={handleClear}>
+          <TouchableOpacity
+            style={styles.clearBtn}
+            onPress={handleClear}
+            accessibilityRole="button"
+            accessibilityLabel="Limpar todo o histórico"
+          >
             <Trash2 size={16} color="#dc2626" />
             <Text style={styles.clearBtnText}>Limpar Tudo</Text>
           </TouchableOpacity>
