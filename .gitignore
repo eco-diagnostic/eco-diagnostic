@@ -41,3 +41,8 @@ yarn-error.*
 /android
 .env
 .test-build/
+
+# apresentação: entregue à parte (contém dados pessoais dos integrantes)
+docs/4-pilares/
+docs/*.pdf
+docs/*.pptx

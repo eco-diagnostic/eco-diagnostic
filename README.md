@@ -146,6 +146,20 @@ npx expo run:android
 
 ---
 
+## 👥 Equipe
+
+| Integrante | GitHub |
+| --- | --- |
+| Eduardo Braga do Prado | [EduBraga7](https://github.com/EduBraga7) |
+| Vitor Mariotto | [M4riotto](https://github.com/M4riotto) |
+| Paulo Henrique Bispo Alves | [pauloalves0](https://github.com/pauloalves0) |
+| Raquel Medeiros Cavalcanti | [RaquelMedeirosCavalcanti](https://github.com/RaquelMedeirosCavalcanti) |
+| Tiago de Souza Santana | [TiagoSantana21](https://github.com/TiagoSantana21) |
+| Eric Felix | [EricFelixSilva](https://github.com/EricFelixSilva) |
+| Marcos | não informado |
+
+---
+
 ## 📂 Estrutura de Pastas
 
 ```
